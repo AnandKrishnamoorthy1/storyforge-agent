@@ -1,6 +1,10 @@
-# gitignore template for LangChain products, e.g., LangGraph, LangSmith
-# website: https://www.langchain.com/
-# website: https://www.langchain.com/langgraph
-
-# LangGraph
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env_example
+!.env.example
+agentcore/.env.local
+agentcore/.cli/
 .langgraph_api/
