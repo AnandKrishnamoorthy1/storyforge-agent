@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc">
+  <title id="title">StoryPaths AWS deployment architecture</title>
+  <desc id="desc">GitHub source is built by CodeBuild and pushed to ECR, then ECS Express Mode runs the Flask web app. The browser calls the web app, which invokes an AgentCore Runtime. The Runtime uses AgentCore Memory, retrieves the OpenAI credential through AgentCore Identity, and calls the OpenAI model API.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#397b68"/></marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#527c9b"/></marker>
+    <marker id="arrowGold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b78a3d"/></marker>
+    <marker id="arrowGoldBoth" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b78a3d"/></marker>
+    <style>
+      .ink{fill:#20352e}.muted{fill:#61766d}.small{font:14px Arial,sans-serif}.label{font:700 13px Arial,sans-serif;letter-spacing:1.4px}.title{font:700 25px Georgia,serif}.titleSmall{font:700 20px Georgia,serif}.body{font:16px Arial,sans-serif}.card{fill:#fffefa;stroke:#d9dfd5;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1200" height="690" rx="22" fill="#f7f5ed"/>
+  <text x="40" y="48" class="label" fill="#2d6656">THE DEPLOYED SYSTEM</text>
+  <text x="40" y="82" class="title ink">Two paths come together at the running app</text>
+  <text x="40" y="108" class="body muted">A build path supplies the website image. A request path connects the reader to the story agent.</text>
+
+  <!-- Source and image build lane -->
+  <rect x="34" y="137" width="1132" height="158" rx="20" fill="#eef3f5" stroke="#c8d6dd" stroke-width="1.5"/>
+  <text x="58" y="166" class="label" fill="#527c9b">01 · BUILD AND RELEASE THE WEB CONTAINER</text>
+  <path d="M224 226H357M509 226H642M794 226H926" fill="none" stroke="#527c9b" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <g>
+    <rect x="58" y="185" width="166" height="78" rx="14" class="card"/>
+    <circle cx="87" cy="224" r="19" fill="#e9f0eb"/><path d="M80 218l7-4 7 4v9l-7 4-7-4zM80 218l7 4 7-4M87 222v9" fill="none" stroke="#2d6656" stroke-width="1.7"/>
+    <text x="115" y="218" class="label" fill="#2d6656">SOURCE</text><text x="115" y="241" class="body ink">GitHub</text>
+  </g>
+  <g>
+    <rect x="357" y="185" width="152" height="78" rx="14" class="card"/>
+    <circle cx="386" cy="224" r="19" fill="#f5eddb"/><path d="M379 217h14v14h-14zM382 220h8M382 224h8M382 228h5" fill="none" stroke="#98702f" stroke-width="1.7"/>
+    <text x="414" y="218" class="label" fill="#98702f">BUILD</text><text x="414" y="241" class="body ink">CodeBuild</text>
+  </g>
+  <g>
+    <rect x="642" y="185" width="152" height="78" rx="14" class="card"/>
+    <circle cx="671" cy="224" r="19" fill="#e9f0eb"/><path d="M664 217h14v14h-14zM664 221h14M668 217v14M674 217v14" fill="none" stroke="#2d6656" stroke-width="1.7"/>
+    <text x="699" y="218" class="label" fill="#2d6656">IMAGE</text><text x="699" y="241" class="body ink">Amazon ECR</text>
+  </g>
+  <g>
+    <rect x="926" y="185" width="211" height="78" rx="14" fill="#e8f0ed" stroke="#a8c6b7" stroke-width="1.5"/>
+    <circle cx="955" cy="224" r="19" fill="#2d6656"/><path d="M946 221h18v11h-18zM950 217h10v4M951 225h2m4 0h2m4 0h1" fill="none" stroke="#fffefa" stroke-width="1.7"/>
+    <text x="984" y="218" class="label" fill="#2d6656">WEB SERVICE</text><text x="984" y="241" class="body ink">ECS Express Mode</text>
+  </g>
+  <text x="280" y="282" text-anchor="middle" class="small muted">buildspec.yml</text>
+  <text x="575" y="282" text-anchor="middle" class="small muted">push image</text>
+  <text x="860" y="282" text-anchor="middle" class="small muted">deploy image</text>
+
+  <!-- Request path -->
+  <text x="58" y="342" class="label" fill="#2d6656">02 · SERVE A STORY TURN</text>
+  <path d="M202 441H285M503 441H590M822 441H905" fill="none" stroke="#397b68" stroke-width="3.5" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="58" y="378" width="144" height="126" rx="18" class="card"/>
+    <circle cx="130" cy="409" r="18" fill="#e9f0eb"/><rect x="119" y="400" width="22" height="16" rx="2" fill="none" stroke="#2d6656" stroke-width="2"/><path d="M124 421h12M130 416v5" stroke="#2d6656" stroke-width="2"/>
+    <text x="130" y="451" text-anchor="middle" class="title ink">Reader</text><text x="130" y="475" text-anchor="middle" class="small muted">Browser</text>
+  </g>
+  <g>
+    <rect x="285" y="362" width="218" height="158" rx="20" fill="#e8f0ed" stroke="#a8c6b7" stroke-width="1.5"/>
+    <circle cx="394" cy="399" r="20" fill="#2d6656"/><path d="M384 393h20v13h-20zM388 389h12M389 397h10" fill="none" stroke="#fffefa" stroke-width="1.8"/>
+    <text x="394" y="443" text-anchor="middle" class="titleSmall ink">ECS Express Mode</text><text x="394" y="468" text-anchor="middle" class="body muted">Flask website + API</text><text x="394" y="492" text-anchor="middle" class="small muted">runs on Fargate</text>
+  </g>
+  <g>
+    <rect x="590" y="346" width="232" height="190" rx="22" fill="#f1edf5" stroke="#c8b8d6" stroke-width="1.7"/>
+    <circle cx="706" cy="384" r="20" fill="#735a86"/><path d="M697 384h18M706 375v18M700 378l12 12M712 378l-12 12" stroke="#fffefa" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="706" y="427" text-anchor="middle" class="label" fill="#735a86">AGENT BACKEND</text><text x="706" y="453" text-anchor="middle" class="titleSmall ink">AgentCore Runtime</text><text x="706" y="480" text-anchor="middle" class="small muted">Story workflow</text><text x="706" y="502" text-anchor="middle" class="small muted">Generator + reviewer</text>
+  </g>
+  <g>
+    <rect x="905" y="378" width="232" height="126" rx="18" class="card"/>
+    <circle cx="1021" cy="409" r="18" fill="#e9f0eb"/><path d="M1015 411c-6-1-6-10 1-11 2-7 13-6 14 1 7 1 7 10 0 10z" fill="none" stroke="#2d6656" stroke-width="1.8"/>
+    <text x="1021" y="451" text-anchor="middle" class="title ink">OpenAI</text><text x="1021" y="475" text-anchor="middle" class="small muted">Model API</text>
+  </g>
+  <text x="243" y="428" text-anchor="middle" class="small muted">HTTPS</text>
+  <text x="547" y="428" text-anchor="middle" class="small muted">IAM invoke</text>
+  <text x="863" y="428" text-anchor="middle" class="small muted">model calls</text>
+
+  <!-- AgentCore supporting services -->
+  <path d="M650 536C627 563 579 574 529 574" fill="none" stroke="#b78a3d" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrowGold)"/>
+  <path d="M759 536C782 563 830 574 879 574" fill="none" stroke="#b78a3d" stroke-width="2.5" stroke-dasharray="6 5" marker-start="url(#arrowGoldBoth)" marker-end="url(#arrowGoldBoth)"/>
+  <g>
+    <rect x="328" y="555" width="201" height="88" rx="16" fill="#fffefa" stroke="#e0d4b9" stroke-width="1.5"/>
+    <circle cx="357" cy="599" r="17" fill="#f5eddb"/><path d="M357 588v22M350 593c4-4 10-4 14 0M350 605c4 4 10 4 14 0" fill="none" stroke="#98702f" stroke-width="1.8"/>
+    <text x="384" y="592" class="label" fill="#98702f">SESSION HISTORY</text><text x="384" y="616" class="body ink">AgentCore Memory</text>
+  </g>
+  <g>
+    <rect x="879" y="555" width="258" height="88" rx="16" fill="#fffefa" stroke="#e0d4b9" stroke-width="1.5"/>
+    <circle cx="908" cy="599" r="17" fill="#f5eddb"/><path d="M908 586l10 4v8c0 7-10 13-10 13s-10-6-10-13v-8z" fill="none" stroke="#98702f" stroke-width="1.8"/><path d="M903 599l4 4 7-8" fill="none" stroke="#98702f" stroke-width="1.8"/>
+    <text x="935" y="592" class="label" fill="#98702f">CREDENTIAL ACCESS</text><text x="935" y="616" class="body ink">AgentCore Identity</text>
+  </g>
+  <text x="600" y="667" text-anchor="middle" class="small muted">Runtime retrieves its configured OpenAI credential through AgentCore Identity.</text>
+</svg>

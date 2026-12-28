@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
+  <title id="title">StoryPaths agent flow</title>
+  <desc id="desc">A reader action and complete story context go through a Strands generator, application validation, and a Strands reviewer. Passing scenes update story state and return to the reader. Failed checks retry up to three times before a safe error.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#397b68"/></marker>
+    <marker id="arrowGold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b78a3d"/></marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b05c4d"/></marker>
+    <style>
+      .ink{fill:#20352e}.muted{fill:#61766d}.small{font:14px Arial,sans-serif}.label{font:700 13px Arial,sans-serif;letter-spacing:1.4px}.title{font:700 25px Georgia,serif}.body{font:16px Arial,sans-serif}.card{fill:#fffefa;stroke:#d9dfd5;stroke-width:1.5}.line{fill:none;stroke:#397b68;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="610" rx="22" fill="#f7f5ed"/>
+  <text x="40" y="48" class="label" fill="#2d6656">THE STORY TURN</text>
+  <text x="40" y="82" class="title ink">A scene earns its place in the story</text>
+  <text x="40" y="108" class="body muted">Full context goes in. A checked scene and a deliberate next step come back.</text>
+
+  <rect x="502" y="130" width="196" height="70" rx="16" fill="#e9f0eb" stroke="#aac4b7" stroke-width="1.5"/>
+  <circle cx="534" cy="165" r="19" fill="#2d6656"/>
+  <path d="M526 165h16M534 157v16M529 160l10 10M539 160l-10 10" stroke="#fffefa" stroke-width="2" stroke-linecap="round"/>
+  <text x="565" y="160" class="label" fill="#2d6656">MODEL</text>
+  <text x="565" y="181" class="body ink">OpenAI API</text>
+  <path d="M550 200V226" stroke="#b78a3d" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrowGold)"/>
+  <path d="M698 165H790V218H895V226" fill="none" stroke="#b78a3d" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#arrowGold)"/>
+  <text x="790" y="151" text-anchor="middle" class="small" fill="#98702f">same model</text>
+
+  <!-- Main sequence -->
+  <path d="M170 317H203M385 317H418M583 317H616M781 317H814M979 317H1012" class="line"/>
+
+  <g>
+    <rect x="30" y="238" width="140" height="158" rx="18" class="card"/>
+    <circle cx="59" cy="269" r="17" fill="#e9f0eb"/><path d="M51 269h16M59 261v16" stroke="#2d6656" stroke-width="2.5"/>
+    <text x="83" y="273" class="label" fill="#2d6656">01</text>
+    <text x="49" y="310" class="title ink">Reader</text>
+    <text x="49" y="339" class="body muted">Genre, name,</text><text x="49" y="361" class="body muted">choice or</text><text x="49" y="383" class="body muted">Continue</text>
+  </g>
+  <g>
+    <rect x="203" y="238" width="182" height="158" rx="18" class="card"/>
+    <circle cx="232" cy="269" r="17" fill="#e9f0eb"/><path d="M225 264h14M225 269h14M225 274h9" stroke="#2d6656" stroke-width="2" stroke-linecap="round"/>
+    <text x="256" y="273" class="label" fill="#2d6656">02</text>
+    <text x="222" y="310" class="title ink">Story context</text>
+    <text x="222" y="339" class="body muted">Current state</text><text x="222" y="361" class="body muted">+ ordered events</text><text x="222" y="383" class="body muted">+ latest action</text>
+  </g>
+  <g>
+    <rect x="418" y="238" width="165" height="158" rx="18" fill="#eef4f0" stroke="#a8c6b7" stroke-width="1.5"/>
+    <circle cx="447" cy="269" r="17" fill="#2d6656"/><path d="M439 277l4-12 11-4-4 11z" fill="none" stroke="#fffefa" stroke-width="2" stroke-linejoin="round"/>
+    <text x="471" y="273" class="label" fill="#2d6656">03</text>
+    <text x="437" y="310" class="title ink">Generator</text>
+    <text x="437" y="339" class="body muted">Writes one short</text><text x="437" y="361" class="body muted">scene, options,</text><text x="437" y="383" class="body muted">and proposed state</text>
+  </g>
+  <g>
+    <rect x="616" y="238" width="165" height="158" rx="18" class="card"/>
+    <circle cx="645" cy="269" r="17" fill="#f5eddb"/><path d="M637 269l6 6 11-13" fill="none" stroke="#b78a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="669" y="273" class="label" fill="#98702f">04</text>
+    <text x="635" y="310" class="title ink">Validate</text>
+    <text x="635" y="339" class="body muted">Structure, choice</text><text x="635" y="361" class="body muted">count, details,</text><text x="635" y="383" class="body muted">and state updates</text>
+  </g>
+  <g>
+    <rect x="814" y="238" width="165" height="158" rx="18" fill="#f2eef6" stroke="#c9b8d7" stroke-width="1.5"/>
+    <circle cx="843" cy="269" r="17" fill="#735a86"/><path d="M836 269l5 5 10-11" fill="none" stroke="#fffefa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="867" y="273" class="label" fill="#735a86">05</text>
+    <text x="833" y="310" class="title ink">Reviewer</text>
+    <text x="833" y="339" class="body muted">Checks continuity,</text><text x="833" y="361" class="body muted">cause and effect,</text><text x="833" y="383" class="body muted">and story direction</text>
+  </g>
+  <g>
+    <rect x="1012" y="238" width="158" height="158" rx="18" fill="#e9f0eb" stroke="#aac4b7" stroke-width="1.5"/>
+    <circle cx="1041" cy="269" r="17" fill="#2d6656"/><path d="M1033 269l6 6 11-13" fill="none" stroke="#fffefa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1065" y="273" class="label" fill="#2d6656">06</text>
+    <text x="1031" y="310" class="title ink">Commit</text>
+    <text x="1031" y="339" class="body muted">Apply updates</text><text x="1031" y="361" class="body muted">and return the</text><text x="1031" y="383" class="body muted">next story beat</text>
+  </g>
+
+  <path d="M695 396V425H770" fill="none" stroke="#b78a3d" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrowGold)"/>
+  <path d="M895 396V440H770" fill="none" stroke="#735a86" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrowGold)"/>
+  <rect x="500" y="420" width="270" height="52" rx="18" fill="#fffefa" stroke="#e1d7c2"/>
+  <text x="635" y="442" text-anchor="middle" class="label" fill="#98702f">REVISE AND RETRY</text>
+  <text x="635" y="460" text-anchor="middle" class="small ink">up to 3 attempts</text>
+  <path d="M500 446H390V402H500V396" fill="none" stroke="#b78a3d" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrowGold)"/>
+
+  <rect x="802" y="515" width="368" height="58" rx="16" fill="#f8eae6" stroke="#d8a198" stroke-width="1.5"/>
+  <circle cx="830" cy="544" r="13" fill="#b05c4d"/><path d="M830 536v9m0 5v1" stroke="#fffefa" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="854" y="540" class="label" fill="#914c40">SAFE STOP</text>
+  <text x="854" y="560" class="small ink">3rd failure returns error; prior state stays</text>
+</svg>
