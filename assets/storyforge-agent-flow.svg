@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
-  <title id="title">StoryPaths agent flow</title>
+  <title id="title">Story Forge agent flow</title>
   <desc id="desc">A reader action and complete story context go through a Strands generator, application validation, and a Strands reviewer. Passing scenes update story state and return to the reader. Failed checks retry up to three times before a safe error.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#397b68"/></marker>

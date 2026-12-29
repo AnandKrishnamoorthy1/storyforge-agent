@@ -1,8 +1,8 @@
-# StoryPaths
+# Story Forge
 
 ### Every choice opens a new path.
 
-StoryPaths is a browser-based choose-your-own-adventure. It builds a clear, evolving story from the genre, character name, and choices the reader makes. Scenes are short, some moments let the narration continue without a choice, and each story works toward an ending.
+Story Forge is a browser-based choose-your-own-adventure. It builds a clear, evolving story from the genre, character name, and choices the reader makes. Scenes are short, some moments let the narration continue without a choice, and each story works toward an ending.
 
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Flask](https://img.shields.io/badge/Web-Flask-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
@@ -11,7 +11,7 @@ StoryPaths is a browser-based choose-your-own-adventure. It builds a clear, evol
 
 <p align="center">
   <a href="https://st-9e6d9400d8ca445fab14afb8a9d5447d.ecs.us-east-2.on.aws/">
-    <img src="https://img.shields.io/badge/%E2%96%B6%20TRY%20STORYPATHS-Live%20app-2d6656?style=for-the-badge" alt="▶ Try StoryPaths live">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20TRY%20STORY%20FORGE-Live%20app-2d6656?style=for-the-badge" alt="▶ Try Story Forge live">
   </a>
 </p>
 
@@ -25,11 +25,11 @@ StoryPaths is a browser-based choose-your-own-adventure. It builds a clear, evol
 - Follow a story with a goal, a central question, clues and items, a running summary, and a planned resolution.
 - Start a new story at any time.
 
-StoryPaths uses OpenAI through the Strands Agents SDK. Its AgentCore Runtime runs the story backend in AWS, while ECS Express Mode hosts the Flask website and API.
+Story Forge uses OpenAI through the Strands Agents SDK. Its AgentCore Runtime runs the story backend in AWS, while ECS Express Mode hosts the Flask website and API.
 
 ## See it in action
 
-Try the [live StoryPaths app](https://st-9e6d9400d8ca445fab14afb8a9d5447d.ecs.us-east-2.on.aws/). Choose a genre, enter a name if you like, and begin. Each choice sends the full story and current state to the backend. The next scene reflects the established events and the choice you made. Some scenes show a **Continue story** action instead of a choice list. To run the browser app locally, use the [Quick start](#quick-start) steps.
+Try the [live Story Forge app](https://st-9e6d9400d8ca445fab14afb8a9d5447d.ecs.us-east-2.on.aws/). Choose a genre, enter a name if you like, and begin. Each choice sends the full story and current state to the backend. The next scene reflects the established events and the choice you made. Some scenes show a **Continue story** action instead of a choice list. To run the browser app locally, use the [Quick start](#quick-start) steps.
 
 The local demo mode follows a small deterministic story path without requiring AWS or an OpenAI key. OpenAI mode generates scenes from the story so far.
 
@@ -37,18 +37,18 @@ The local demo mode follows a small deterministic story path without requiring A
 
 Each turn runs through a Strands story generator and a separate Strands reviewer. The generator receives the genre, character, current location, collected clues and items, story premise, goal, central question, arc plan, and ordered scene and choice history. It returns structured output with the scene, choices, narration direction, and proposed state updates.
 
-Application code validates the structure and state updates. The reviewer checks continuity, whether choices fit the scene, cause and effect, clarity, and progress toward the ending. A turn gets up to three generation attempts. If no version passes, StoryPaths returns **"Story failed to generate"** and keeps the prior story state.
+Application code validates the structure and state updates. The reviewer checks continuity, whether choices fit the scene, cause and effect, clarity, and progress toward the ending. A turn gets up to three generation attempts. If no version passes, Story Forge returns **"Story failed to generate"** and keeps the prior story state.
 
 The story has an eight-chapter limit and a clear finale. The final scene resolves the central question and has no choices.
 
 ## Architecture
 
-StoryPaths has two useful architecture views. The agent flow explains how one turn is produced and checked. The deployment view shows where the browser app and story backend run in AWS.
+Story Forge has two useful architecture views. The agent flow explains how one turn is produced and checked. The deployment view shows where the browser app and story backend run in AWS.
 
 ### Agent flow
 
 <p align="center">
-  <img src="assets/storypaths-agent-flow.svg" alt="StoryPaths agent flow: the story workflow supplies story history to a Strands generator, validates the result, sends it to a Strands reviewer, and commits state only after approval. Failed checks loop for up to three attempts." width="100%">
+  <img src="assets/storyforge-agent-flow.svg" alt="Story Forge agent flow: the story workflow supplies story history to a Strands generator, validates the result, sends it to a Strands reviewer, and commits state only after approval. Failed checks loop for up to three attempts." width="100%">
 </p>
 
 Each turn starts from the full story state and ordered history. That context carries established facts into the writer prompt. Application validation checks the structured response, and the reviewer checks whether the scene fits the story and moves it toward resolution. The workflow applies state updates only after a candidate passes.
@@ -56,7 +56,7 @@ Each turn starts from the full story state and ordered history. That context car
 ### AWS deployment
 
 <p align="center">
-  <img src="assets/storypaths-aws-deployment.svg" alt="StoryPaths AWS deployment: CodeBuild builds the web container from GitHub and pushes it to ECR; ECS Express Mode serves the browser app and invokes AgentCore Runtime, which uses AgentCore Memory, AgentCore Identity, and the OpenAI model API." width="100%">
+  <img src="assets/storyforge-aws-deployment.svg" alt="Story Forge AWS deployment: CodeBuild builds the web container from GitHub and pushes it to ECR; ECS Express Mode serves the browser app and invokes AgentCore Runtime, which uses AgentCore Memory, AgentCore Identity, and the OpenAI model API." width="100%">
 </p>
 
 The browser sends the complete story object with each choice or continue request. ECS runs the Flask website and API. The AgentCore Runtime hosts the story workflow, generator, and reviewer. Runtime sessions are also recorded in AgentCore Memory, and the Runtime obtains the OpenAI key through AgentCore Identity.
@@ -105,7 +105,7 @@ OPENAI_MODEL_ID=gpt-6.2-sol
 
 ## AWS deployment
 
-StoryPaths uses two AWS components. AgentCore Runtime runs the Strands story backend and its Memory resource. ECS Express Mode runs the Flask site and API on Fargate. The browser calls Flask, and Flask invokes the Runtime with its ECS task role.
+Story Forge uses two AWS components. AgentCore Runtime runs the Strands story backend and its Memory resource. ECS Express Mode runs the Flask site and API on Fargate. The browser calls Flask, and Flask invokes the Runtime with its ECS task role.
 
 ### Deploy the Runtime
 

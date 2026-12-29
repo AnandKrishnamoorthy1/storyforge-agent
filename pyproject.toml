@@ -1,7 +1,7 @@
 [project]
-name = "storypaths-runtime"
+name = "storyforge-runtime"
 version = "0.1.0"
-description = "StoryPaths AgentCore Runtime and shared story logic"
+description = "Story Forge AgentCore Runtime and shared story logic"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "aws-opentelemetry-distro~=0.21.0",

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc">
-  <title id="title">StoryPaths AWS deployment architecture</title>
+  <title id="title">Story Forge AWS deployment architecture</title>
   <desc id="desc">GitHub source is built by CodeBuild and pushed to ECR, then ECS Express Mode runs the Flask web app. The browser calls the web app, which invokes an AgentCore Runtime. The Runtime uses AgentCore Memory, retrieves the OpenAI credential through AgentCore Identity, and calls the OpenAI model API.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#397b68"/></marker>

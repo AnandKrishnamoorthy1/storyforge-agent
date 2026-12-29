@@ -1,4 +1,4 @@
-"""Amazon Bedrock AgentCore Runtime entrypoint for StoryPaths."""
+"""Amazon Bedrock AgentCore Runtime entrypoint for Story Forge."""
 from __future__ import annotations
 
 import logging

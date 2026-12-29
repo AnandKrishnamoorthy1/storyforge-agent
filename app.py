@@ -1,4 +1,4 @@
-"""StoryPaths web UI and thin API for local or AWS-hosted AgentCore Runtime."""
+"""Story Forge web UI and thin API for local or AWS-hosted AgentCore Runtime."""
 from __future__ import annotations
 
 import json
