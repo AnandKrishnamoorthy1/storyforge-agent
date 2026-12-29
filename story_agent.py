@@ -593,9 +593,15 @@ def generate_scene(genre: str, character: str, state: StoryState, choice: Option
                            "method, and local consequences, but they must not erase earlier events, replace the central goal, "
                            "or restart the mystery. Every scene must move the same story forward. Do not repeat a clue or reveal "
                            "as if it were new, and do not undo an established fact without explaining why. "
-                           "For the opening, introduce one coherent premise: who the character is, where they are, why they came, "
-                           "and what they want. Show the place before the strange event. Keep the reason for being there and the "
-                           "complication directly connected. "
+                            "For the opening, introduce one coherent premise: who the character is, where they are, why they came, "
+                            "and what they want. Make the setting easy to picture in plain words; briefly explain an unfamiliar "
+                            "place instead of using a vague label like 'moon town'; for example, say 'a small research base on "
+                            "the Moon'. Give the character a clear everyday role or purpose when it helps the listener understand "
+                            "the scene. Use concrete people and stakes instead of broad claims like 'food for everyone'. Establish "
+                            "why the character is there and what they are trying to do before the first problem appears. Connect "
+                            "that problem to their purpose so the scene feels like the start of one story. Avoid a bare list of "
+                            "routine actions followed by an unrelated strange detail. Show the place before the strange event. "
+                            "Keep the reason for being there and the complication directly connected. "
                            "Do not add a missing relative, special object, or second mystery unless it is central to that premise. "
                            "Do not explain the whole backstory. Show the moment unfolding. For later scenes, begin with the result of "
                            "the player's last choice, then move the same central story forward by one believable beat. "
@@ -645,7 +651,12 @@ def generate_scene(genre: str, character: str, state: StoryState, choice: Option
                 "Zero choices are valid for a quiet transition or ending; do not penalize them when "
                 "appropriate. Judge whether the scene moves toward the arc's resolution. If is_ending is true, require "
                 "the main question and conflict to be clearly resolved using established facts, with no new cliffhanger. "
-                "Check that the narration uses clear, simple language. Give brief, specific feedback only for scores below 4."
+                "Check that the narration uses clear, simple language. For an opening, require the setting to be understandable, "
+                "the protagonist's role or reason for being there and immediate goal to be clear, and the first problem to grow "
+                "naturally from that setup. Reject an opening that reads like a list of ordinary actions plus an unrelated odd "
+                "detail, uses an unexplained setting label that would leave a general reader unsure where they are, or makes a "
+                "broad claim about why a task matters without naming who it matters to. Give brief, specific "
+                "feedback only for scores below 4."
             ),
         )
         prompt = {
@@ -658,7 +669,12 @@ def generate_scene(genre: str, character: str, state: StoryState, choice: Option
                      "Keep the same central question and stable arc plan. The player's choice decides how the protagonist "
                      "approaches the problem; it does not replace the main story. Each turn must follow from the last and avoid "
                      "looping, but it does not need a new clue or strange event. On the opening turn, orient the listener with the setting and the "
-                     "character's ordinary reason for being there; add at most one small unexplained detail if the story needs it. "
+                     "character's role or ordinary reason for being there and immediate goal. Explain an unfamiliar setting in "
+                     "everyday words, then connect one small complication to that goal. Use concrete people and reasons instead "
+                     "of vague claims like 'food for everyone'. Do not use an unexplained label such as 'moon town', write a "
+                     "checklist of routine actions, or attach an odd detail that has no connection to the character's purpose. "
+                     "Add at most one small unexplained "
+                     "detail if the story needs it. "
                      "On later turns, show the natural consequence of the player's choice. Let tension rise and fall across chapters; "
                      "save major reveals for clues that have been built up. If the prior page had no choice, continue that moment naturally and provide two "
                      "grounded choices for the next decision. Preserve the existing goal and central question. Propose updated "
@@ -700,6 +716,7 @@ def generate_scene(genre: str, character: str, state: StoryState, choice: Option
                     "character_name": character or "unnamed protagonist",
                     "chapter": chapter,
                     "chapter_limit": STORY_LENGTH,
+                    "opening": opening,
                     "player_choice": choice,
                     "current_story_state": state.model_dump(),
                     "complete_story_history_in_order": history,
@@ -710,7 +727,11 @@ def generate_scene(genre: str, character: str, state: StoryState, choice: Option
                     "all four are distinct and grounded. Do not add choices for variety alone. For choice_fit, check every option for an exact scene detail and check "
                     "that it does not require a person or object absent from the scene. One vague, irrelevant, or impossible "
                     "option means a score below 4. For a narration-only scene, decide whether a pause without choices makes narrative sense. "
-                        "For the final chapter, require a definite answer and resolution."
+                        "For the final chapter, require a definite answer and resolution. For an opening, check that the place, "
+                        "reason for being there, immediate goal, and first complication form one clear setup. If the location "
+                        "is unfamiliar, it must be explained in simple language. Check that the character has a clear role or "
+                        "purpose and that any stated stakes name specific people or consequences. Reject a routine-task checklist "
+                        "or an odd detail that has no clear connection to the character's purpose."
                     ),
                 }
                 review = validate_review(reviewer.structured_output(SceneReview, json.dumps(review_input)))
